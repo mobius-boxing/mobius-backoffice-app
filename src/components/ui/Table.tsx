@@ -24,20 +24,7 @@ function Table<T = any>({
   className,
 }: TableProps<T>) {
   const { t } = useTranslation();
-  if (loading) {
-    return (
-      <div className={cn('card', className)}>
-        <div className="animate-pulse">
-          <div className="h-4 gd-skel w-full mb-4"></div>
-          <div className="space-y-3">
-            {[...Array(5)].map((_, i) => (
-              <div key={i} className="h-4 gd-skel w-full"></div>
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const skeletonRows = data.length === 0 ? 5 : Math.min(data.length, 50);
 
   return (
     <div className={cn('gd-table-wrap overflow-x-auto', className)}>
@@ -56,7 +43,17 @@ function Table<T = any>({
           </tr>
         </thead>
         <tbody>
-          {data.length === 0 ? (
+          {loading ? (
+            Array.from({ length: skeletonRows }, (_, rowIndex) => (
+              <tr key={rowIndex} className="animate-pulse" data-testid="table-skeleton-row">
+                {columns.map((_, colIndex) => (
+                  <td key={colIndex}>
+                    <div className="gd-skel h-4 w-full" />
+                  </td>
+                ))}
+              </tr>
+            ))
+          ) : data.length === 0 ? (
             <tr>
               <td
                 colSpan={columns.length}
