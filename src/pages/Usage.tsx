@@ -27,9 +27,17 @@ const Usage: React.FC = () => {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    companiesApi
-      .getCompanies({ limit: 1000 })
-      .then((response) => setCompanies(response.data))
+    // The API caps limit at 100, so walk every page.
+    const loadAll = async (): Promise<Company[]> => {
+      const all: Company[] = [];
+      for (let page = 1; ; page++) {
+        const response = await companiesApi.getCompanies({ page, limit: 100 });
+        all.push(...response.data);
+        if (page >= (response.totalPages || 1)) return all;
+      }
+    };
+    loadAll()
+      .then(setCompanies)
       .catch(() => setError(t('usage.loadFailed')));
   }, [t]);
 
