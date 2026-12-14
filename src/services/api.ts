@@ -541,3 +541,42 @@ export const modulesApi = {
 };
 
 export default api;
+
+export type UsageSlowField = { k: string; totalFocusMs: number; medianFocusMs: number; edits: number };
+
+export type UsageFormRow = {
+  formKey: string;
+  sessions: number;
+  submitted: number;
+  cancelled: number;
+  abandoned: number;
+  users: number;
+  medianActiveMs: number;
+  totalActiveHours: number;
+  slowFields: UsageSlowField[];
+};
+
+export type UsagePageRow = {
+  formKey: string;
+  visits: number;
+  users: number;
+  medianActiveMs: number;
+  totalActiveHours: number;
+};
+
+export type UsageReport = { from: string; to: string; forms: UsageFormRow[]; pages: UsagePageRow[] };
+
+export const telemetryApi = {
+  getReport: async (
+    companyUuid: string,
+    product: Product | undefined,
+    from: string,
+    to: string
+  ): Promise<UsageReport> => {
+    const response: AxiosResponse<ApiResponse<UsageReport>> = await apiFor(product).get(
+      '/api/telemetry/report',
+      { params: { companyId: companyUuid, from, to } }
+    );
+    return response.data.data!;
+  },
+};

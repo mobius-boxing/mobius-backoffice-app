@@ -10,6 +10,7 @@ import AccessDenied from './pages/AccessDenied';
 import Dashboard from './pages/Dashboard';
 import Companies from './pages/Companies';
 import SuperAdmins from './pages/SuperAdmins';
+import Usage from './pages/Usage';
 import './i18n/config';
 
 const DefaultRedirect: React.FC = () => {
@@ -59,6 +60,17 @@ function App() {
                 <ProtectedRoute requiredRoles={['superAdmin']}>
                   <Layout>
                     <SuperAdmins />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/usage"
+              element={
+                <ProtectedRoute requiredRoles={['superAdmin']}>
+                  <Layout>
+                    <Usage />
                   </Layout>
                 </ProtectedRoute>
               }

@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Building, ShieldCheck, LogOut } from 'lucide-react';
+import { LayoutDashboard, Building, ShieldCheck, BarChart3, LogOut } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/AuthContext';
 import { authApi } from '../../services/api';
@@ -58,6 +58,13 @@ const Sidebar: React.FC = () => {
       icon: 'ShieldCheck',
       visible: isSuperAdmin,
     },
+    {
+      id: 'usage',
+      label: t('nav.usage'),
+      path: '/usage',
+      icon: 'BarChart3',
+      visible: isSuperAdmin,
+    },
   ];
 
   const getIcon = (iconName: string, className: string = "h-5 w-5") => {
@@ -65,6 +72,7 @@ const Sidebar: React.FC = () => {
       LayoutDashboard,
       Building,
       ShieldCheck,
+      BarChart3,
     };
     const IconComponent = icons[iconName];
     return IconComponent ? <IconComponent className={className} /> : null;
